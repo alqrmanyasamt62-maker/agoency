@@ -1,0 +1,23 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Unzip and build
+        run: |
+          unzip -o *.zip -d project
+          DIR=$(dirname "$(find project -name gradlew -print -quit)")
+          echo "Project dir: $DIR"
+          cd "$DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agency-apk
+          path: "**/*.apk"
