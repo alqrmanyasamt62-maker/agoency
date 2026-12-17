@@ -12,12 +12,13 @@ jobs:
       - name: Unzip and build
         run: |
           unzip -o *.zip -d project
+          find project -name "*.zip" -exec unzip -o {} -d project \;
           DIR=$(dirname "$(find project -name gradlew -print -quit)")
-          echo "Project dir: $DIR"
+          echo "DIR: $DIR"
           cd "$DIR"
           chmod +x gradlew
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: agency-apk
+          name: app-debug
           path: "**/*.apk"
